@@ -1,0 +1,30 @@
+# --- Python backend ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Logs
+logs/
+*.log
+
+# Runtime data (seeded empty; ignored)
+data/*.json
+!data/.gitkeep
+
+# Env & secrets
+.env
+.env.*
+*.env
+tokens.json
+
+# --- Node frontend ---
+node_modules/
+dist/
+*.local
+
+# OS
+.DS_Store
+Thumbs.db
+*.tmp
