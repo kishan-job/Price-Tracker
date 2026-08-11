@@ -26,9 +26,21 @@ pricetracker/
         └── pages/      # 15 routed pages
 ```
 
-## Quick start
+## How to run it (step by step)
 
-**1. Backend** (Python 3.12+, port 8001)
+You need two things installed once, then two commands to start the app.
+
+**Step 0 — Prerequisites (install once)**
+
+| Tool | Why | Check it's installed |
+|---|---|---|
+| **Python 3.12+** | runs the backend | `python --version` |
+| **Node.js 18+** (includes npm) | runs the frontend | `node --version` |
+
+If a version number prints, you're good. If you get "not recognized" /
+"command not found", install Python from python.org and Node from nodejs.org.
+
+**Step 1 — Start the backend** (open a terminal / command prompt)
 
 ```bash
 cd pricetracker/backend
@@ -36,16 +48,40 @@ pip install -r requirements.txt
 python server.py
 ```
 
-**2. Frontend** (Node 18+, port 5173, dev server)
+You should see a message like `Uvicorn running on http://127.0.0.1:8001`.
+**Keep this window open** — closing it stops the backend.
+
+**Step 2 — Start the frontend** (open a *second* terminal / command prompt)
 
 ```bash
 cd pricetracker/frontend
 npm install
-npm run dev          # → http://localhost:5173
+npm run dev
 ```
 
-The Vite dev server proxies `/api` and `/ws` to `localhost:8001`, so no CORS
-setup is needed. Production build: `npm run build` (output in `frontend/dist/`).
+You should see `Local: http://localhost:5173/`. Again, keep this window open.
+
+**Step 3 — Open the app**
+
+Go to your browser and open:
+
+```
+http://localhost:5173
+```
+
+That's it. Use the **Store** page and search for something like "shoes" to see
+products. The **Buy** button works out of the box (Manual mode is the default).
+
+> To stop the app later, press `Ctrl+C` in each terminal window.
+
+### Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `Address already in use` / port 8001 busy | Another copy is already running — close it, or kill the process on port 8001. |
+| Port 5173 busy | Change it in `frontend/vite.config.ts` → `server.port`. |
+| Browser shows an error instead of the dashboard | The backend window must be running **before** you open the site. |
+| You're already inside the `pricetracker` folder | Skip the `pricetracker/` part — run `cd backend` / `cd frontend`. |
 
 > The original app at the workspace root is **untouched** — this repo is fully
 > standalone and portable.
