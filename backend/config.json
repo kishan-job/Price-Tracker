@@ -1,5 +1,262 @@
 {
+  "app": {
+    "name": "EcomPriceTracker",
+    "host": "0.0.0.0",
+    "port": 8001,
+    "version": "1.0.0"
+  },
+  "monitoring": {
+    "enabled": true,
+    "paused": false,
+    "default_scan_interval": 60,
+    "max_retries": 3,
+    "timeout_seconds": 3,
+    "request_delay_ms": 500
+  },
   "pipeline": {
-    "mode": "MANUAL_APPROVE"
+    "mode": "MANUAL_APPROVE",
+    "auto_buy_limits": {
+      "daily_purchase_limit": 5,
+      "daily_spend_limit": 50000
+    },
+    "price_tolerance_percent": 0,
+    "auto_abort_on_price_change": false,
+    "price_approval": {
+      "timeout_seconds": 60,
+      "suppress_minutes": 15
+    }
+  },
+  "scenarios": {
+    "active": "custom",
+    "auto_buy_high_claim_threshold": 75,
+    "presets": {
+      "FESTIVAL_SNIPER": {
+        "scan_interval": 1,
+        "description": "High-frequency scans during festival launches"
+      },
+      "BLANKET_CLEAROUT": {
+        "scan_interval": 300,
+        "description": "Continuous broad category scanning during sales"
+      },
+      "FLASH_SWEEP": {
+        "scan_interval": 720,
+        "max_runs": 5,
+        "description": "Short-term sweep of flash deals"
+      },
+      "HISTORICAL_TRACKER": {
+        "scan_interval": 0,
+        "single_run": true,
+        "description": "One-time price history verification"
+      }
+    }
+  },
+  "platforms": {
+    "flipkart": {
+      "enabled": true,
+      "base_url": "https://www.flipkart.com",
+      "api_url": "https://www.flipkart.com/api/",
+      "mobile_user_agent": "Mozilla/5.0 (Linux; Android 13; SM-S918B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Mobile Safari/537.36",
+      "headers": {},
+      "rate_limit_per_minute": 10,
+      "cancel_window_minutes": 5
+    },
+    "amazon": {
+      "enabled": true,
+      "base_url": "https://www.amazon.in",
+      "api_url": "https://www.amazon.in/api/",
+      "mobile_user_agent": "Mozilla/5.0 (Linux; Android 13; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Mobile Safari/537.36",
+      "headers": {},
+      "rate_limit_per_minute": 10,
+      "cancel_window_minutes": 30
+    },
+    "myntra": {
+      "enabled": true,
+      "base_url": "https://www.myntra.com",
+      "api_url": "https://www.myntra.com/api/",
+      "mobile_user_agent": "Mozilla/5.0 (Linux; Android 13; SM-A546E) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Mobile Safari/537.36",
+      "headers": {},
+      "rate_limit_per_minute": 10,
+      "cancel_window_minutes": 15
+    },
+    "ajio": {
+      "enabled": true,
+      "base_url": "https://www.ajio.com",
+      "api_url": "https://www.ajio.com/api/",
+      "mobile_user_agent": "Mozilla/5.0 (Linux; Android 13; 22111317I) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Mobile Safari/537.36",
+      "headers": {},
+      "rate_limit_per_minute": 10,
+      "cancel_window_minutes": 10
+    }
+  },
+  "tracking": {
+    "max_items": 50,
+    "categories": [],
+    "brands": [],
+    "size_matrix": {},
+    "prioritize_high_claim_deals": true,
+    "price_thresholds": {
+      "max_price": null,
+      "min_discount_percent": 0
+    }
+  },
+  "delivery": {
+    "pin_code": "560001",
+    "addresses": [
+      {
+        "name": "Home",
+        "pin_code": "560001",
+        "address": "Test",
+        "city": "",
+        "state": "",
+        "is_default": true
+      }
+    ]
+  },
+  "accounts": [
+    {
+      "id": "acct-primary",
+      "label": "Primary Account",
+      "enabled": true,
+      "cod_velocity": {
+        "max_consecutive": 2,
+        "window_minutes": 180
+      }
+    },
+    {
+      "id": "acct-backup",
+      "label": "Backup Account",
+      "enabled": true,
+      "cod_velocity": {
+        "max_consecutive": 2,
+        "window_minutes": 180
+      }
+    }
+  ],
+  "payment": {
+    "method": "COD",
+    "saved_cards": [
+      {
+        "bank": "HDFC",
+        "card_type": "credit",
+        "last_four": "4521",
+        "is_default": true
+      }
+    ],
+    "cod_velocity": {
+      "enabled": true,
+      "max_consecutive": 2,
+      "window_minutes": 180,
+      "shadow_ban_cooldown_minutes": 30,
+      "prepaid_fallback": true
+    }
+  },
+  "notifications": {
+    "sound_enabled": true,
+    "sound_volume": 70,
+    "desktop_enabled": true,
+    "desktop_show_details": true,
+    "desktop_show_history": false,
+    "event_toggles": {
+      "price_match": true,
+      "order_placed": true,
+      "approval_waiting": false,
+      "restock_alert": true
+    },
+    "telegram_enabled": false,
+    "telegram_bot_token": "",
+    "telegram_chat_id": "",
+    "whatsapp_enabled": false,
+    "whatsapp_webhook_url": "",
+    "webhook_url": "",
+    "webhook_enabled": false,
+    "threshold_alerts": {
+      "price_drop_alert": true,
+      "price_drop_threshold": null,
+      "discount_threshold": 30
+    }
+  },
+  "group_purchases": {
+    "enabled": true,
+    "mode": "MANUAL_APPROVE_GROUP",
+    "max_items_per_group": 10,
+    "auto_group_timeout_minutes": 30,
+    "strategies": [
+      {
+        "type": "BUY_X_GET_Y",
+        "name": "Buy 2 Get 1 Free",
+        "trigger": {
+          "min_items": 3,
+          "category": "footwear"
+        },
+        "discount": {
+          "free_items": 1,
+          "cheapest_free": true
+        }
+      },
+      {
+        "type": "THRESHOLD_DISCOUNT",
+        "name": "FLAT500",
+        "trigger": {
+          "min_order": 2000
+        },
+        "discount": {
+          "flat_amount": 500
+        }
+      },
+      {
+        "type": "PERCENTAGE_DISCOUNT",
+        "name": "NEWUSER20",
+        "trigger": {
+          "category": "footwear",
+          "min_items": 1
+        },
+        "discount": {
+          "percent": 20,
+          "max_discount": 500
+        }
+      },
+      {
+        "type": "CATEGORY_COMBO",
+        "name": "COMBO-FOOTWEAR-CLOTHING",
+        "trigger": {
+          "categories": [
+            "footwear",
+            "clothing"
+          ],
+          "min_per_category": 1
+        },
+        "discount": {
+          "flat_amount": 200
+        }
+      },
+      {
+        "type": "MULTI_PACK",
+        "name": "3for999",
+        "trigger": {
+          "quantity": 3
+        },
+        "discount": {
+          "pack_price": 999
+        }
+      },
+      {
+        "type": "BANK_OFFER",
+        "name": "HDFC10",
+        "trigger": {
+          "card_bank": "HDFC"
+        },
+        "discount": {
+          "percent": 10,
+          "max_discount": 1000
+        }
+      }
+    ]
+  },
+  "auth": {
+    "tokens_file": "data/tokens.json"
+  },
+  "fallback": {
+    "discount_percent": 25,
+    "enabled": true
   }
 }

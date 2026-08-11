@@ -26,7 +26,25 @@ pricetracker/
         └── pages/      # 15 routed pages
 ```
 
-## How to run it (step by step)
+## How to run it
+
+**The easy way — ONE command starts everything.**
+
+Open a terminal in the `pricetracker` folder and run:
+
+```bash
+python start.py
+```
+
+or on Windows just **double-click `start.bat`**.
+
+The launcher installs missing dependencies (first run only), starts the backend
+(:8001) and frontend (:5173) at the same time, and opens the dashboard in your
+browser automatically. Press **Ctrl+C** to stop both.
+
+---
+
+**The manual way — two terminals (if you prefer to run each part yourself).**
 
 You need two things installed once, then two commands to start the app.
 

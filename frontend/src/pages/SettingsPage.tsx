@@ -32,9 +32,13 @@ export function SettingsPage() {
   const effectiveMin = minDiscount !== '' ? Number(minDiscount) : tracking.price_thresholds?.min_discount_percent;
 
   const onSave = () => {
+    // PUT /config/full REPLACES the whole config.json — merge the current
+    // config so saving one setting never drops the rest (port, accounts,
+    // payment, platforms…).
     save.mutate(
       {
-        pipeline: { mode: curMode },
+        ...cfg,
+        pipeline: { ...cfg.pipeline, mode: curMode },
         tracking: {
           ...tracking,
           price_thresholds: {
